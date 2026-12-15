@@ -181,6 +181,18 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
 .etroit{display:none;color:var(--soft);font-size:18px;margin-top:28px}
 @media(max-width:640px){.epaule .large{display:none}.etroit{display:block}}
 @media(max-width:820px){.epaule{min-height:360px;padding:24px 20px}.epaule img{object-position:40% 74%}.epaule::after{background:linear-gradient(90deg,#0b1a2be6 0%,#0b1a2bb3 44%,#0b1a2b00 66%)}.epaule>div{max-width:45%}.epaule p{font-size:clamp(16px,2.7vw,21px);line-height:1.4}}
+.steps li{display:flex;flex-direction:column;align-items:flex-start}
+.steps p+.petit,.steps p+.duo{margin-top:auto}
+.duo{display:flex;flex-wrap:wrap;gap:8px}
+.steps .petit.deux{border:0;font-family:inherit;text-align:left;cursor:pointer;background:#1c3a5a;color:var(--teal);font-size:13px;line-height:1.2;padding:6px 14px}
+.steps p:has(+.petit),.steps p:has(+.duo){margin-bottom:14px}
+.steps .petit{padding:8px 18px;font-size:16px}
+@media(min-width:900px) and (max-width:1240px){.steps .petit{padding:8px 11px;font-size:15px}.duo{gap:6px}}
+.dispo{scroll-margin-top:90px;margin-top:36px;border-radius:16px;background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff1f}
+.dispo p{margin:0;padding:16px 22px;color:var(--soft)}
+.dispo a{color:inherit}
+.dispo iframe{display:block;width:100%;height:620px;border:0;border-radius:0 0 16px 16px;background:#fff}
+@media(max-width:700px){.dispo iframe{height:420px}}
 </style>
 </head>
 <body>
@@ -248,11 +260,15 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
     </div>
     <h2 style="margin-top:64px">Comment procéder ?</h2>
     <ol class="steps" style="margin-top:24px">
-      <li><h3>Adhérez</h3><p>Il faut être adhérent pour utiliser le studio. La cotisation annuelle démarre à <strong style="color:var(--red);white-space:nowrap">20 €</strong>. Si vous pouvez donner plus, c’est un vrai coup de pouce pour le studio.</p></li>
-      <li><h3>Réservez</h3><p><a href="mailto:studio@thaulivestudio.fr" style="color:inherit;text-decoration:underline">Écrivez-nous</a> pour fixer la date. Le plus en amont est le mieux. La participation aux frais du studio est de <strong style="color:var(--red);white-space:nowrap">40 €</strong> par jour.</p></li>
+      <li><h3>Adhérez</h3><p>Il faut être adhérent pour utiliser le studio. La cotisation annuelle démarre à <strong style="color:var(--red);white-space:nowrap">20 €</strong>. Si vous pouvez donner plus, c’est un vrai coup de pouce pour le studio.</p><a class="btn petit" href="https://www.helloasso.com/associations/thaulivestudio/adhesions/adhesion-thaulivestudio" target="_blank" rel="noopener">Adhérer</a></li>
+      <li><h3>Réservez</h3><p>Écrivez-nous pour fixer la date. Le plus en amont est le mieux. La participation aux frais est de <strong style="color:var(--red);white-space:nowrap">40 €</strong> par jour d’utilisation.</p><div class="duo"><button type="button" class="btn petit deux" id="vers-dispo" aria-expanded="false" aria-controls="dispo">Vérifier les<br>disponibilités</button><a class="btn petit" href="mailto:studio@thaulivestudio.fr?subject=R%C3%A9servation%20du%20studio">Réserver</a></div></li>
       <li><h3>Repérez</h3><p>Pour que tout se passe bien, venez voir les lieux avant et discuter de vos choix et de leur mise en œuvre.</p></li>
       <li><h3>Créez</h3><p>Le jour J, tournez, enregistrez et diffusez, en autonomie ou avec notre équipe technique.</p></li>
     </ol>
+    <div class="dispo" id="dispo" hidden>
+      <p>Les créneaux affichés sont déjà pris. Une date libre vous convient ? <a href="mailto:studio@thaulivestudio.fr?subject=R%C3%A9servation%20du%20studio">Écrivez-nous pour la réserver</a>.</p>
+      <div class="cadre"></div>
+    </div>
     <div class="epaule">
       <img src="photos/horloge.jpg" alt="Horloge à chiffres rouges sur le plateau du studio" loading="lazy">
       <div><p>Si vous êtes à l’aise avec tout ça, on vous laisse les commandes. Sinon, notre équipe peut vous accompagner dans la rédaction, l’organisation et la réalisation de votre projet.</p><p class="large">Pour les projets qui demandent une mise en œuvre plus complexe comme les captations en dehors du studio : on en discute, l’idée étant toujours de trouver les solutions les plus abordables.</p></div>
@@ -393,6 +409,21 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;
     if (img.complete && img.naturalWidth === 0) drop();
   }
 }
+</script>
+<script>
+  document.getElementById('vers-dispo').addEventListener('click', e => {
+    const d = document.getElementById('dispo'), c = d.querySelector('.cadre');
+    d.hidden = !d.hidden;
+    e.currentTarget.setAttribute('aria-expanded', !d.hidden);
+    if (d.hidden) return;
+    if (!c.firstChild) {
+      const f = document.createElement('iframe');
+      f.title = 'Agenda des disponibilités du studio';
+      f.src = 'https://calendar.google.com/calendar/embed?src=ea6a931ac5932f5ac75af3db2f48046b251645c38287e8893251541eab841c2e%40group.calendar.google.com&ctz=Europe%2FParis&hl=fr&wkst=2&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&mode=' + (innerWidth < 700 ? 'AGENDA' : 'MONTH');
+      c.append(f);
+    }
+    d.scrollIntoView({ block: 'nearest' });
+  });
 </script>
 </body>
 </html>
